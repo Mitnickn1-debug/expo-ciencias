@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Exposicion Secundaria 1B</title>
+  <meta name="description" content="Página de la exposición de ciencias para primaria." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --c1:#5ad1e6; /* aqua */
+      --c2:#94e04f; /* green */
+      --c3:#ff9f1c; /* orange */
+      --c4:#845ef7; /* purple */
+      --ink:#0e2a3b; /* dark blue */
+      --bg:#e6f7fb; /* light sky */
+      --white:#ffffff;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:"Nunito", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      color:var(--ink);
+      background: var(--bg);
+      overflow-x:hidden;
+    }
+    header{
+      background: linear-gradient(135deg, var(--c1), var(--c4));
+      color:var(--white);
+      position:relative;
+      padding: clamp(18px, 4vw, 32px) 16px;
+      box-shadow: 0 6px 16px rgba(0,0,0,.15);
+      border-bottom-left-radius: 24px;
+      border-bottom-right-radius: 24px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:12px;
+      max-width:1100px; margin:0 auto;
+    }
+    .brand-logo{
+      width:64px; height:64px; border-radius:50%;
+      background:radial-gradient(circle at 35% 30%, #fff 0 18px, #b3f0ff 19px 100%);
+      display:grid; place-items:center;
+      box-shadow:0 4px 12px rgba(0,0,0,.25);
+    }
+    .brand-logo svg{width:42px; height:42px}
+    .title{font-family:"Baloo 2", cursive; font-size:clamp(24px,4vw,40px); margin:0}
+    .subtitle{margin:4px 0 0; opacity:.95; font-weight:700}
+
+    .hero{
+      max-width:1100px; margin:24px auto 0; padding:0 16px 32px;
+      display:grid; grid-template-columns:1.2fr .8fr; gap:24px;
+    }
+    @media (max-width: 880px){ .hero{grid-template-columns:1fr} }
+
+    .hero-card{
+      background:#fff; border-radius:24px; padding:24px; position:relative; overflow:hidden;
+      box-shadow:0 10px 24px rgba(13, 56, 84, .15);
+      isolation:isolate;
+    }
+      /* Ajustes de color SOLO para la tarjeta hero */
+      .hero-card h1 {
+          color: #22d3ee; /* aqua brillante */
+      }
+
+      .hero-card .lead {
+          color: #0e7490; /* cian oscuro: buena lectura sobre blanco */
+      }
+
+      /* Si el texto queda sobre un fondo azul dentro del hero, refuérzalo: */
+      .hero-card {
+          color: #0e7490; /* color base de textos dentro de la hero-card */
+      }
+
+      ``
+
+      .hero-card:before {
+          content: "";
+          position: absolute;
+          inset: -40px auto auto -40px;
+          width: 240px;
+          height: 240px;
+          border-radius: 50%;
+          background: radial-gradient(circle, rgba(148,224,79,.35), transparent 60%);
+          z-index: -1;
+      }
+    .badge{
+      display:inline-block; background:var(--c2); color:#0b2c14; font-weight:900;
+      padding:8px 14px; border-radius:999px; font-size:.9rem; letter-spacing:.3px;
+    }
+    h1{font-family:"Baloo 2"; font-size:clamp(28px,5vw,46px); margin:12px 0 8px}
+    p.lead{font-size:clamp(16px,2.4vw,19px); margin:0 0 12px}
+
+    .cta{
+      display:flex; gap:12px; flex-wrap:wrap; margin-top:12px
+    }
+    .btn{
+      border:none; border-radius:14px; padding:12px 18px; font-weight:800; cursor:pointer;
+      display:inline-flex; align-items:center; gap:10px; letter-spacing:.2px;
+    }
+    .btn-primary{ background:var(--c3); color:#3a2100 }
+    .btn-ghost{ background:transparent; color:#fff; border:2px solid #fff }
+
+    .mascota{
+      background:linear-gradient(160deg, #d9f7ff 0%, #ffffff 100%);
+      border-radius:24px; padding:18px; display:grid; place-items:center; position:relative;
+      box-shadow:0 10px 24px rgba(13, 56, 84, .12);
+      overflow:hidden;
+    }
+    .mascota svg{ width:min(360px, 70vw); height:auto }
+
+    main{max-width:1100px; margin:24px auto; padding:0 16px 40px}
+    .card{
+      background:#fff; border-radius:20px; padding:20px; box-shadow:0 8px 18px rgba(13, 56, 84, .1);
+    }
+
+    .equipo{ display:grid; grid-template-columns:repeat(auto-fit, minmax(180px,1fr)); gap:14px; margin-top:12px }
+    .chip{
+      background:linear-gradient(180deg, #fff, #f7ffef); border:3px solid #b7ef8a; border-radius:16px;
+      padding:14px; font-weight:900; color:#214107; display:flex; align-items:center; gap:10px;
+      box-shadow:0 4px 0 #8ad14f; position:relative
+    }
+    .chip:before{content:"🔬"; font-size:20px}
+
+    .seccion{ margin-top:28px }
+    .seccion h2{ font-family:"Baloo 2"; margin:0 0 8px; font-size:clamp(22px,3vw,28px) }
+    .lista{ margin:0; padding-left:20px }
+
+    footer{ text-align:center; color:#2c556b; padding:28px 12px 48px }
+
+    /* Floating shapes for playful look */
+    .bubble{ position:absolute; border-radius:50%; filter:blur(0.3px); opacity:.25; pointer-events:none }
+    .b1{ width:90px; height:90px; background:#fff; top:14%; left:6% }
+    .b2{ width:50px; height:50px; background:#fff; top:30%; left:18% }
+    .b3{ width:110px; height:110px; background:#fff; top:10%; right:10% }
+    .b4{ width:60px; height:60px; background:#fff; top:38%; right:22% }
+    .b5{ width:70px; height:70px; background:#fff; bottom:10%; right:8% }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-logo" aria-hidden="true">
+        <!-- Frasco de laboratorio simple -->
+        <svg viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="52" y="8" width="24" height="16" rx="4" fill="#0e2a3b"/>
+          <path d="M48 24h32v8l-6 8v36c0 6.6-5.4 12-12 12s-12-5.4-12-12V40l-6-8v-8z" fill="#0e2a3b"/>
+          <path d="M58 44h12v32a6 6 0 1 1-12 0V44z" fill="#5ad1e6"/>
+          <circle cx="64" cy="60" r="3" fill="#94e04f"/>
+          <circle cx="69" cy="70" r="2.5" fill="#94e04f"/>
+          <circle cx="60" cy="74" r="2.5" fill="#94e04f"/>
+        </svg>
+      </div>
+      <div>
+          <h1 class="title">¡Sistema Endocrino!</h1>
+          <p class="subtitle">Exposicion Secundaria 1B</p>
+      </div>
+    </div>
+
+    <div class="hero">
+      <section class="hero-card">
+        <span class="badge">Ciencia para niñas y niños</span>
+        <h1>Bienvenidas y bienvenidos</h1>
+        <p class="lead">Esta página acompaña nuestra exposición. Aquí encontrarás el equipo, el tema y algunos adelantos de los siguientes numeros de revista. ¡Escanea el código QR para volver cuando quieras!</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#equipo">👩‍🔬 Nuestro Equipo</a>
+          <a class="btn btn-ghost" href="#tema">📘 Tomo 1</a>
+        </div>
+        <div class="bubble b1"></div><div class="bubble b2"></div>
+      </section>
+
+      <aside class="mascota" aria-label="Ilustración infantil temática de laboratorio">
+        <!-- Mascota científica amigable en SVG libre de derechos -->
+          <img src="assets/QOKCientifico.png"
+               alt="QOKCientífico con bata de laboratorio y pizarrón"
+               width="360" height="360" loading="lazy">
+        <div class="bubble b3"></div><div class="bubble b4"></div><div class="bubble b5"></div>
+      </aside>
+    </div>
+  </header>
+
+  <main>
+    <section id="equipo" class="card seccion" aria-labelledby="equipo-t">
+      <h2 id="equipo-t">Nuestro equipo</h2>
+      <p>Integrantes (en orden):</p>
+      <div class="equipo" role="list">
+        <div class="chip" role="listitem">Andrea Monserrath</div>
+        <div class="chip" role="listitem">Ariana</div>
+        <div class="chip" role="listitem">María José</div>
+        <div class="chip" role="listitem">Tamara</div>
+        <div class="chip" role="listitem">Camila</div>
+      </div>
+    </section>
+
+    <section id="tema" class="card seccion" aria-labelledby="tema-t">
+      <h2 id="tema-t">Tema de la exposición</h2>
+      <p class="lead">"Sistema Endocrino"</p>
+      <ul class="lista">
+          <li>¿Qué es el <strong>S.E.</strong>?</li>
+          <li>Como Funciona el <strong>S.E.</strong></li>
+          <li>Glandulas y Hormonas que utiliza el <strong>S.E.</strong></li>
+          <li>Enfermedades relacionadas con el mal Funcionamiento del <strong>S.E.</strong></li>
+      </ul>
+    </section>
+
+    <section class="card seccion" aria-labelledby="datos-t">
+      <h2 id="datos-t">Proximas Revistas</h2>
+      <ul class="lista">
+          <li>El Sistema Nervioso.</li>
+          <li>El Sistema Muscular.</li>
+          <li>El Sistema Cardiovascular... etc.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    Hecho por el equipo: Andra Monserrat, Ariana, María José, Tamara y Camila • © 2026 Maristas Miravalle
+  </footer>
+</body>
+</html>
